@@ -154,6 +154,7 @@ main{padding:22px 0 50px}
 .ph{flex:none;width:40px;height:40px;border-radius:50%;border:2px dashed var(--ac);background:#3F4F44;display:grid;place-items:center;position:relative}
 .ph+.ph{margin-left:-12px}
 .ph svg{width:18px;height:18px;stroke:var(--ac)}
+.ph:has(img){border:2px solid var(--ac);overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .lead{font-size:14px;font-weight:500}.lead span{color:var(--muted);font-weight:400}
 details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;color:var(--ac)}
@@ -186,7 +187,7 @@ const T=[
  {n:"WELCOME",lk:"https://chat.whatsapp.com/DSX3MgBS3QdCZFJMaBliZw?s=cl&p=i&iam=2",img:"img/welcome.png",s:"offen",b:"Sonntag",g:"Menschen",e:"Crew",w:"Sonntags, vor & nach dem Gottesdienst",fr:"alle 2 Wochen",a:"ca. 1,5 Std. pro Einsatz",l:["Leitung 1","Leitung 2"],
   d:"Du bist das erste Gesicht der KFL. Ihr begrüßt Gäste an der Tür, helft Neuen beim Ankommen und sorgt dafür, dass sich niemand verloren fühlt.",
   t:["Gäste an der Tür begrüßen","Erstbesuchern den Café-Gutschein geben","Neue mit Leuten bekannt machen"]},
- {n:"CAFÉ",img:"img/cafe.png",s:"offen",b:"Sonntag",g:"Praktisch",e:"Crew",w:"Sonntags, rund um den Gottesdienst",fr:"alle 2 Wochen",a:"ca. 2 Std. pro Einsatz",l:["Justine L."],
+ {n:"CAFÉ",img:"img/cafe.png",s:"offen",b:"Sonntag",g:"Praktisch",e:"Crew",w:"Sonntags, rund um den Gottesdienst",fr:"alle 2 Wochen",a:"ca. 2 Std. pro Einsatz",l:["Justine L."],lp:["img/leitung-cafe-justine.jpg"],
   d:"Im Café passiert Gemeinschaft. Ihr kocht Kaffee, richtet Snacks an und schafft einen Ort, an dem man nach dem Gottesdienst gerne bleibt.",
   t:["Kaffee und Getränke zubereiten","Snacks anrichten","Gutscheine einlösen, aufräumen"]},
  {n:"A-TEAM",lk:"https://chat.whatsapp.com/I2fba7VfvaaLCtyqvPB9V6?s=cl&p=i&iam=2",img:"img/ateam.png",s:"offen",b:"Sonntag",g:"Praktisch",e:"Crew",w:"Sonntags, früh und nach dem Gottesdienst",fr:"alle 2 Wochen",a:"ca. 1 Std. pro Einsatz",l:["Leitung 1"],
@@ -236,7 +237,7 @@ T.forEach(x=>x.l=x.l.slice(0,2)); // maximal 2 Teamleiter
 function card(x){
  const u=x.lk||COMMUNITY;
  return `<article class="glass card"><div class="top"><img class="logo" src="${esc(x.img)}" alt="Profilbild ${esc(x.n)}" width="76" height="76"><div><h3>${esc(x.n)}</h3><div class="tags"><span class="badge b-${x.s}"><i></i>${LAB[x.s]}</span></div><div class="tags">${["Crew","Core"].filter(k=>has(x,k)).map(k=>`<span class="lvl">${k}</span>`).join("")}</div></div></div>
- <div class="leads"><div class="phs">${x.l.map(n=>`<div class="ph" title="Foto ${esc(n)}">${icon}</div>`).join("")}</div><div class="lead"><span>${x.l.length>1?"Teamleitung":"Teamleiter·in"}:</span> ${esc(names(x.l))}</div></div>
+ <div class="leads"><div class="phs">${x.l.map((n,i)=>x.lp&&x.lp[i]?`<div class="ph"><img src="${esc(x.lp[i])}" alt="${esc(n)}" width="40" height="40"></div>`:`<div class="ph" title="Foto ${esc(n)}">${icon}</div>`).join("")}</div><div class="lead"><span>${x.l.length>1?"Teamleitung":"Teamleiter·in"}:</span> ${esc(names(x.l))}</div></div>
  <details><summary>Über das Team</summary><p>${esc(x.d)}</p><ul>${x.t.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></details>
  <dl><dt>Bereich</dt><dd>${esc(x.b)}</dd><dt>Schwerpunkt</dt><dd>${esc(x.g)}</dd><dt>Wann</dt><dd>${esc(x.w)}</dd><dt>Rhythmus</dt><dd>${esc(x.fr)}</dd><dt>Aufwand</dt><dd>${esc(x.a)}</dd><dt>Einstieg</dt><dd>${esc(x.ew||(x.e==="Crew"?"Crew – einfach mithelfen":"Core – Onboarding & Commitment Paper"))}</dd></dl>
  ${x.s!=="geschlossen"?(/^https:\/\//.test(u)?`<a class="join" target="_blank" rel="noopener" href="${esc(u)}">Mitmachen</a><p class="hint">Du stellst eine Beitrittsanfrage in WhatsApp. Die Teamleitung meldet sich persönlich bei dir.</p>`:`<span class="join off">Beitrittslink folgt</span>`):""}</article>`;
