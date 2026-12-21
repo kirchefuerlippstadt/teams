@@ -20,7 +20,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ac,var(--br));outline-offset:2px}
-:root[data-theme=light] .glass{--ac:#DCD7C9;--ink:#f9f7f6;--muted:rgba(249,247,246,.88);--line:rgba(249,247,246,.32);--chip:rgba(249,247,246,.16);background:#8D5637}
+:root[data-theme=light] .glass{--ac:#2C3930;--ink:#f9f7f6;--muted:rgba(249,247,246,.88);--line:rgba(249,247,246,.32);--chip:rgba(249,247,246,.16);background:#BA8B68}
 :root[data-theme=light] .b-offen,:root[data-theme=light] .st[aria-pressed=true]{background:#3F4F44;color:#f9f7f6;border-color:#3F4F44}
 :root[data-theme=light] .ph{background:#DCD7C9}
 :root[data-theme=light] .join{color:#f9f7f6}
@@ -50,7 +50,7 @@ header.wrap{padding-top:28px;padding-bottom:32px}
 .head{padding:28px 24px;display:grid;gap:10px;position:relative}
 .kicker{font-size:14px;color:var(--ac);font-weight:600;display:flex;align-items:center;gap:10px}
 .klogo{flex:none;width:23px;height:40px;display:block}
-.lg-l{display:none!important}
+.lg-l{display:none!important}:root[data-theme=light] .lg-l{display:block!important}:root[data-theme=light] .lg-d{display:none!important}
 h1{font-size:clamp(34px,6vw,50px)}
 .head p{margin:0;color:var(--muted);max-width:60ch}
 #theme{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--chip);cursor:pointer;display:grid;place-items:center}
@@ -63,6 +63,7 @@ h1{font-size:clamp(34px,6vw,50px)}
 .nbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ac);color:var(--ac);font-weight:600;text-decoration:none;transition:background .2s,color .2s}
 .nbtn::before{content:"+";font-size:20px;line-height:1}
 a.nbtn[href]:hover{background:var(--ac);color:#2C3930}
+:root[data-theme=light] a.nbtn[href]:hover{color:#f9f7f6}
 .nbtn.off{opacity:.6;cursor:default}
 .lv{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:8px}
 .lv div{background:var(--chip);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--muted)}
