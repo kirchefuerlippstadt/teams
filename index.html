@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dienstgruppen – Kirche für Lippstadt</title>
-<meta name="claude:search" content="Übersichtsseite aller Dienstgruppen einer Kirche mit Filtern nach Bereich, Schwerpunkt, Einstieg, Rhythmus und Status. Jedes Team erscheint als Karte mit seinem Profilbild, Foto-Platzhaltern für die Teamleitung, aufklappbarer Beschreibung mit Aufgaben und einem Beitreten-Button; oben erklären drei Schritte, wie man ins Team kommt. Braune Karten auf dunkelgrünem Hintergrund (hell: auf Cremeweiß) mit Wellenlinien, ähnlich einem Mitarbeiter- oder Volunteer-Finder.">
+<meta name="claude:search" content="Übersichtsseite aller Dienstgruppen einer Kirche mit Filtern nach Bereich, Schwerpunkt, Einstieg, Rhythmus und Status. Jedes Team erscheint als Karte mit seinem Profilbild, Foto-Platzhaltern für die Teamleitung, aufklappbarer Beschreibung mit Aufgaben und einem Beitreten-Button; oben erklären drei Schritte, wie man ins Team kommt. Braune Karten (#8D5637) auf dunkelgrünem Hintergrund (hell: auf Cremeweiß) mit Wellenlinien, ähnlich einem Mitarbeiter- oder Volunteer-Finder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,11 +16,11 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip;transition:background .3s}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0}
-.glass{--ac:#DCD7C9;--ink:#f9f7f6;--muted:rgba(249,247,246,.74);--line:rgba(249,247,246,.18);--chip:rgba(249,247,246,.09);background:#4a3627;color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.glass{--ac:#DCD7C9;--ink:#f9f7f6;--muted:rgba(249,247,246,.74);--line:rgba(249,247,246,.18);--chip:rgba(249,247,246,.09);background:#8D5637;color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ac,var(--br));outline-offset:2px}
-:root[data-theme=light] .glass{--ac:#2C3930;--ink:#f9f7f6;--muted:rgba(249,247,246,.88);--line:rgba(249,247,246,.32);--chip:rgba(249,247,246,.16);background:#A27B5C}
+:root[data-theme=light] .glass{--ac:#DCD7C9;--ink:#f9f7f6;--muted:rgba(249,247,246,.88);--line:rgba(249,247,246,.32);--chip:rgba(249,247,246,.16);background:#8D5637}
 :root[data-theme=light] .b-offen,:root[data-theme=light] .st[aria-pressed=true]{background:#3F4F44;color:#f9f7f6;border-color:#3F4F44}
 :root[data-theme=light] .ph{background:#DCD7C9}
 :root[data-theme=light] .join{color:#f9f7f6}
@@ -50,7 +50,7 @@ header.wrap{padding-top:28px;padding-bottom:32px}
 .head{padding:28px 24px;display:grid;gap:10px;position:relative}
 .kicker{font-size:14px;color:var(--ac);font-weight:600;display:flex;align-items:center;gap:10px}
 .klogo{flex:none;width:23px;height:40px;display:block}
-.lg-l{display:none!important}:root[data-theme=light] .lg-l{display:block!important}:root[data-theme=light] .lg-d{display:none!important}
+.lg-l{display:none!important}
 h1{font-size:clamp(34px,6vw,50px)}
 .head p{margin:0;color:var(--muted);max-width:60ch}
 #theme{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--chip);cursor:pointer;display:grid;place-items:center}
@@ -63,7 +63,6 @@ h1{font-size:clamp(34px,6vw,50px)}
 .nbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ac);color:var(--ac);font-weight:600;text-decoration:none;transition:background .2s,color .2s}
 .nbtn::before{content:"+";font-size:20px;line-height:1}
 a.nbtn[href]:hover{background:var(--ac);color:#2C3930}
-:root[data-theme=light] a.nbtn[href]:hover{color:#f9f7f6}
 .nbtn.off{opacity:.6;cursor:default}
 .lv{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:8px}
 .lv div{background:var(--chip);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--muted)}
