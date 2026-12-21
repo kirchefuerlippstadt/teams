@@ -183,13 +183,13 @@ dd{margin:0;font-weight:500}
 // e: "Crew" = ohne Hürde, "Core" = Onboarding + Commitment Paper
 // lk = Einladungslink der WhatsApp-Gruppe (z. B. "https://chat.whatsapp.com/…")
 const T=[
- {n:"WELCOME",img:"img/welcome.png",s:"offen",b:"Sonntag",g:"Menschen",e:"Crew",w:"Sonntags, vor & nach dem Gottesdienst",fr:"alle 2 Wochen",a:"ca. 1,5 Std. pro Einsatz",l:["Leitung 1","Leitung 2"],
+ {n:"WELCOME",lk:"https://chat.whatsapp.com/DSX3MgBS3QdCZFJMaBliZw?s=cl&p=i&iam=2",img:"img/welcome.png",s:"offen",b:"Sonntag",g:"Menschen",e:"Crew",w:"Sonntags, vor & nach dem Gottesdienst",fr:"alle 2 Wochen",a:"ca. 1,5 Std. pro Einsatz",l:["Leitung 1","Leitung 2"],
   d:"Du bist das erste Gesicht der KFL. Ihr begrüßt Gäste an der Tür, helft Neuen beim Ankommen und sorgt dafür, dass sich niemand verloren fühlt.",
   t:["Gäste an der Tür begrüßen","Erstbesuchern den Café-Gutschein geben","Neue mit Leuten bekannt machen"]},
  {n:"CAFÉ",img:"img/cafe.png",s:"offen",b:"Sonntag",g:"Praktisch",e:"Crew",w:"Sonntags, rund um den Gottesdienst",fr:"alle 2 Wochen",a:"ca. 2 Std. pro Einsatz",l:["Leitung 1","Leitung 2"],
   d:"Im Café passiert Gemeinschaft. Ihr kocht Kaffee, richtet Snacks an und schafft einen Ort, an dem man nach dem Gottesdienst gerne bleibt.",
   t:["Kaffee und Getränke zubereiten","Snacks anrichten","Gutscheine einlösen, aufräumen"]},
- {n:"A-TEAM",img:"img/ateam.png",s:"offen",b:"Sonntag",g:"Praktisch",e:"Crew",w:"Sonntags, früh und nach dem Gottesdienst",fr:"alle 2 Wochen",a:"ca. 1 Std. pro Einsatz",l:["Leitung 1"],
+ {n:"A-TEAM",lk:"https://chat.whatsapp.com/I2fba7VfvaaLCtyqvPB9V6?s=cl&p=i&iam=2",img:"img/ateam.png",s:"offen",b:"Sonntag",g:"Praktisch",e:"Crew",w:"Sonntags, früh und nach dem Gottesdienst",fr:"alle 2 Wochen",a:"ca. 1 Std. pro Einsatz",l:["Leitung 1"],
   d:"Ohne euch kein Gottesdienst. Das Auf- und Abbau-Team stellt Stühle, Bühne und Technik hin und räumt danach alles wieder weg.",
   t:["Stühle und Bühne aufbauen","Technik mit tragen","Nach dem Gottesdienst abbauen"]},
  {n:"WORSHIP × TECHNIK",img:"img/worship.png",s:"offen",b:"Sonntag",g:"Musik & Technik",e:"Crew & Core",ew:"Crew – Technik (Ton, Licht, Folien) · Core – Musik auf der Bühne",w:"Probe unter der Woche + Sonntag",fr:"alle 2 Wochen",a:"ca. 4 Std. pro Einsatz",l:["Leitung 1","Leitung 2"],
@@ -201,10 +201,10 @@ const T=[
  {n:"DEKO-DIENST",img:"img/deko.png",s:"offen",b:"Hintergrund",g:"Kreativ",e:"Crew",w:"Nach Absprache, vor Predigtreihen und Festen",fr:"nach Absprache",a:"ca. 2 Std. im Monat",l:["Leitung 1"],
   d:"Räume, in denen man sich wohlfühlt: Ihr dekoriert passend zu Predigtreihen, Jahreszeiten und Aktionen und gebt der KFL eine einladende Atmosphäre.",
   t:["Deko planen und besorgen","Räume gestalten","Blumen und Tische herrichten"]},
- {n:"MEDIA",img:"img/media.png",s:"offen",b:"Unter der Woche",g:"Kreativ",e:"Crew",w:"Flexibel, auch von zu Hause",fr:"flexibel",a:"ca. 2 Std. pro Woche",l:["Leitung 1","Leitung 2"],
+ {n:"MEDIA",lk:"https://chat.whatsapp.com/Ksw8Hhd6gwRAZ5swANkeZN?s=cl&p=i&iam=2",img:"img/media.png",s:"offen",b:"Unter der Woche",g:"Kreativ",e:"Crew",w:"Flexibel, auch von zu Hause",fr:"flexibel",a:"ca. 2 Std. pro Woche",l:["Leitung 1","Leitung 2"],
   d:"Ihr erzählt online, was in der KFL passiert: Reels, Fotos, Trailer für Predigtreihen und Posts für Instagram und TikTok.",
   t:["Fotos und Videos im Gottesdienst","Reels und Trailer schneiden","Posts planen und veröffentlichen"]},
- {n:"AKTIONEN-TEAM",img:"img/aktionen.png",s:"offen",b:"Unter der Woche",g:"Organisation",e:"Crew",w:"Planung unter der Woche, Aktion am Wochenende",fr:"einmal im Monat",a:"ca. 3 Std. im Monat",l:["Leitung 1","Leitung 2"],
+ {n:"AKTIONEN-TEAM",lk:"https://chat.whatsapp.com/JWRiNuQqrwE6fDBsnmTEiD?s=cl&p=i&iam=2",img:"img/aktionen.png",s:"offen",b:"Unter der Woche",g:"Organisation",e:"Crew",w:"Planung unter der Woche, Aktion am Wochenende",fr:"einmal im Monat",a:"ca. 3 Std. im Monat",l:["Leitung 1","Leitung 2"],
   d:"Einmal im Monat etwas Besonderes: Ihr plant Gala-Abende, Wohnzimmerkonzerte, Motto-Abende, Ausflüge und Grillfeste.",
   t:["Ideen sammeln und planen","Einkauf und Vorbereitung","Aktion durchführen"]},
  {n:"HEALTH TEAM",img:"img/health.png",s:"voll",b:"Unter der Woche",g:"Menschen",e:"Core",w:"Nach Absprache",fr:"nach Absprache",a:"je nach Anfrage",l:["Leitung 1"],
