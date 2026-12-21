@@ -155,6 +155,13 @@ main{padding:22px 0 50px}
 .ph+.ph{margin-left:-12px}
 .ph svg{width:18px;height:18px;stroke:var(--ac)}
 .ph:has(img){border:2px solid var(--ac);overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.zoom{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(20,16,13,.75);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s;cursor:zoom-out}
+#lb.on{opacity:1;pointer-events:auto}
+#lb figure{margin:0;display:grid;justify-items:center;gap:14px;transform:scale(.4);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+#lb.on figure{transform:scale(1)}
+#lb img{width:min(72vw,340px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #DCD7C9;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#lb figcaption{color:#f9f7f6;font-weight:600;font-size:17px}
 .lead{font-size:14px;font-weight:500;line-height:1.4}.lead span{display:block;color:var(--muted);font-weight:400}.lead b{font-weight:500;white-space:nowrap}
 details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;color:var(--ac)}
@@ -176,6 +183,7 @@ dd{margin:0;font-weight:500}
 <main class="wrap">
   <p class="count" id="count"></p>
   <div class="grid" id="list"></div>
+  <div id="lb" aria-hidden="true"><figure><img alt=""><figcaption></figcaption></figure></div>
   <p class="note">Beispieldaten – Leitungen und Zeiten bitte durch eure echten Angaben ersetzen.</p>
 </main>
 
@@ -237,7 +245,7 @@ T.forEach(x=>x.l=x.l.slice(0,2)); // maximal 2 Teamleiter
 function card(x){
  const u=x.lk||COMMUNITY;
  return `<article class="glass card"><div class="top"><img class="logo" src="${esc(x.img)}" alt="Profilbild ${esc(x.n)}" width="76" height="76"><div><h3>${esc(x.n)}</h3><div class="tags"><span class="badge b-${x.s}"><i></i>${LAB[x.s]}</span></div><div class="tags">${["Crew","Core"].filter(k=>has(x,k)).map(k=>`<span class="lvl">${k}</span>`).join("")}</div></div></div>
- <div class="leads"><div class="phs">${x.l.map((n,i)=>x.lp&&x.lp[i]?`<div class="ph"><img src="${esc(x.lp[i])}" alt="${esc(n)}" width="40" height="40"></div>`:`<div class="ph" title="Foto ${esc(n)}">${icon}</div>`).join("")}</div><div class="lead"><span>Teamleitung:</span>${x.l.map(n=>`<b>${esc(n)}</b>`).join(" & ")}</div></div>
+ <div class="leads"><div class="phs">${x.l.map((n,i)=>x.lp&&x.lp[i]?`<div class="ph zoom" role="button" tabindex="0" aria-label="Foto von ${esc(n)} vergrößern"><img src="${esc(x.lp[i])}" alt="${esc(n)}" width="40" height="40"></div>`:`<div class="ph" title="Foto ${esc(n)}">${icon}</div>`).join("")}</div><div class="lead"><span>Teamleitung:</span>${x.l.map(n=>`<b>${esc(n)}</b>`).join(" & ")}</div></div>
  <details><summary>Über das Team</summary><p>${esc(x.d)}</p><ul>${x.t.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></details>
  <dl><dt>Bereich</dt><dd>${esc(x.b)}</dd><dt>Schwerpunkt</dt><dd>${esc(x.g)}</dd><dt>Wann</dt><dd>${esc(x.w)}</dd><dt>Rhythmus</dt><dd>${esc(x.fr)}</dd><dt>Aufwand</dt><dd>${esc(x.a)}</dd><dt>Einstieg</dt><dd>${esc(x.ew||(x.e==="Crew"?"Crew – einfach mithelfen":"Core – Onboarding & Commitment Paper"))}</dd></dl>
  ${x.s!=="geschlossen"?(/^https:\/\//.test(u)?`<a class="join" target="_blank" rel="noopener" href="${esc(u)}">Mitmachen</a><p class="hint">Du stellst eine Beitrittsanfrage in WhatsApp. Die Teamleitung meldet sich persönlich bei dir.</p>`:`<span class="join off">Beitrittslink folgt</span>`):""}</article>`;
@@ -261,6 +269,13 @@ const root=document.documentElement;
 matchMedia("(prefers-color-scheme: light)").addEventListener("change",m=>{let t=null;try{t=localStorage.getItem("kfl-theme")}catch(_){}if(!t)root.dataset.theme=m.matches?"light":"dark"});
 $("theme").addEventListener("click",()=>{const n=root.dataset.theme==="light"?"dark":"light";root.dataset.theme=n;try{localStorage.setItem("kfl-theme",n)}catch(_){}});
 addEventListener("claude:export",ev=>ev.detail.setRows("#list",T.map(x=>({Team:x.n,Status:LAB[x.s],Einstieg:x.e,Bereich:x.b,Schwerpunkt:x.g,Wann:x.w,Rhythmus:x.fr,Aufwand:x.a,Leitung:names(x.l),Beschreibung:x.d,Aufgaben:x.t.join("; ")}))));
+const lb=$("lb"),lbi=lb.querySelector("img"),lbc=lb.querySelector("figcaption");let lbFrom=null;
+function lbOpen(ph){const im=ph.querySelector("img");lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.alt;lbFrom=ph;lb.classList.add("on");lb.setAttribute("aria-hidden","false")}
+function lbClose(){lb.classList.remove("on");lb.setAttribute("aria-hidden","true");if(lbFrom)lbFrom.focus();lbFrom=null}
+$("list").addEventListener("click",ev=>{const ph=ev.target.closest(".ph.zoom");if(ph)lbOpen(ph)});
+$("list").addEventListener("keydown",ev=>{const ph=ev.target.closest(".ph.zoom");if(ph&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();lbOpen(ph)}});
+lb.addEventListener("click",lbClose);
+addEventListener("keydown",ev=>{if(ev.key==="Escape"&&lb.classList.contains("on"))lbClose()});
 render();
 }
 </script>
