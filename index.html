@@ -105,7 +105,12 @@ a.nbtn[href]:hover{background:var(--ac);color:#2C3930}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 #sbtn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer}
 #sbtn svg{width:20px;height:20px}
-.filters[hidden]{display:none}
+/* Feld wächst aus dem Suchen-Knopf (oben rechts) heraus und schiebt die Teams nach unten */
+.fold{--t:.42s cubic-bezier(.3,.8,.3,1);display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t),visibility 0s .42s}
+.fold.on{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--t),visibility 0s}
+.fold>div{min-height:0}
+.fold form{transform:scale(.2,0);transform-origin:calc(100% - 40px) 0;opacity:0;transition:transform var(--t),opacity .3s}
+.fold.on form{transform:none;opacity:1}
 .filters{margin-top:8px;padding:14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 .filters .q{grid-column:span 2}
 .filters label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:500}
@@ -121,14 +126,14 @@ a.nbtn[href]:hover{background:var(--ac);color:#2C3930}
 </style>
 <section class="wrap">
   <div class="bar"><p class="count" id="count" role="status"></p><button type="button" id="sbtn" aria-expanded="false" aria-controls="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Suchen</span></button></div>
-  <form class="glass filters" id="f" onsubmit="return false" hidden>
+  <div class="fold" id="fold"><div><form class="glass filters" id="f" onsubmit="return false">
     <label class="q">Suche<input id="q" type="search" placeholder="Team, Leitung, Aufgabe …"></label>
     <label>Bereich<select id="ber"><option value="">Alle Bereiche</option></select></label>
     <label>Schwerpunkt<select id="gabe"><option value="">Alle Schwerpunkte</option></select></label>
     <label>Einstieg<select id="ein"><option value="">Crew & Core</option></select></label>
     <label>Rhythmus<select id="fr"><option value="">Jeder Rhythmus</option></select></label>
     <div class="row2" id="stat"></div>
-  </form>
+  </form></div></div>
 </section>
 
 <style>
@@ -280,7 +285,7 @@ function render(){
 document.querySelectorAll(".st").forEach(btn=>{btn.setAttribute("aria-pressed",on.has(btn.dataset.s));btn.addEventListener("click",()=>{const k=btn.dataset.s;on.has(k)?on.delete(k):on.add(k);btn.setAttribute("aria-pressed",on.has(k));render()})});
 ["q","ber","gabe","ein","fr"].forEach(i=>$(i).addEventListener("input",render));
 $("reset").addEventListener("click",()=>{HTMLFormElement.prototype.reset.call($("f"));on.clear();document.querySelectorAll(".st").forEach(btn=>btn.setAttribute("aria-pressed","false"));render()});
-$("sbtn").addEventListener("click",()=>{const o=$("f").hidden;$("f").hidden=!o;$("sbtn").setAttribute("aria-expanded",o);$("sbtn").querySelector("span").textContent=o?"Schließen":"Suchen";if(o)$("q").focus();else $("reset").click()});
+$("sbtn").addEventListener("click",()=>{const o=$("fold").classList.toggle("on");$("sbtn").setAttribute("aria-expanded",o);$("sbtn").querySelector("span").textContent=o?"Schließen":"Suchen";if(o){if(matchMedia("(hover:hover)").matches)$("q").focus({preventScroll:true})}else $("reset").click()});
 const dlg=$("dlg");
 $("list").addEventListener("click",ev=>{const t=ev.target.closest(".tile");if(!t)return;$("det").innerHTML=card(T[t.dataset.i]);dlg.showModal();dlg.scrollTop=0});
 $("x").addEventListener("click",()=>dlg.close());
