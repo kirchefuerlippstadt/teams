@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dienstgruppen – Kirche für Lippstadt</title>
-<meta name="claude:search" content="Übersichtsseite aller Dienstgruppen einer Kirche mit Filtern nach Bereich, Schwerpunkt, Einstieg, Rhythmus und Status. Jedes Team erscheint als Karte mit seinem Profilbild, Foto-Platzhaltern für die Teamleitung, aufklappbarer Beschreibung mit Aufgaben und einem Beitreten-Button; oben erklären drei Schritte, wie man ins Team kommt. Braune Karten (#8D5637) auf dunkelgrünem Hintergrund (hell: auf Cremeweiß) mit Wellenlinien, ähnlich einem Mitarbeiter- oder Volunteer-Finder.">
+<meta name="claude:search" content="Schlichte Übersicht aller Dienstgruppen einer Kirche: ein Raster aus Kacheln mit Logo und Teamname. Ein Tipp auf ein Team öffnet ein Fenster mit Beschreibung, Aufgaben, Leitung, Zeiten und Mitmachen-Button. Suche und Filter sowie Infos zu Crew, Core und Einstieg sind eingeklappt. Braune Flächen auf dunkelgrünem oder cremeweißem Hintergrund mit Wellenlinien, ähnlich einem Volunteer-Finder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -46,8 +46,8 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 </svg>
 
 <style>
-header.wrap{padding-top:28px;padding-bottom:32px}
-.head{padding:28px 24px;display:grid;gap:10px;position:relative}
+header.wrap{padding-top:28px;padding-bottom:20px}
+.head{padding:28px 24px 12px;display:grid;gap:10px;position:relative}
 .kicker{font-size:14px;color:var(--ac);font-weight:600;display:flex;align-items:center;gap:10px}
 .klogo{flex:none;width:23px;height:40px;display:block}
 .lg-l{display:none!important}:root[data-theme=light] .lg-l{display:block!important}:root[data-theme=light] .lg-d{display:none!important}
@@ -55,17 +55,17 @@ h1{font-size:clamp(34px,6vw,50px)}
 .head p{margin:0;color:var(--muted);max-width:60ch}
 #theme{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--chip);cursor:pointer;display:grid;place-items:center}
 #theme svg{width:20px;height:20px}
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.stats span{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
-.stats b{font-weight:600}
-.neu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}
-.neu span{font-size:13px;color:var(--muted);flex:1 1 220px}
+.neu{display:grid;justify-items:center;gap:12px;text-align:center;margin-top:44px;color:var(--on-bg);font-size:15px;--ac:#DCD7C9}
+:root[data-theme=light] .neu{--ac:#2C3930}
+.neu p{margin:0;max-width:44ch}
 .nbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ac);color:var(--ac);font-weight:600;text-decoration:none;transition:background .2s,color .2s}
 .nbtn::before{content:"+";font-size:20px;line-height:1}
 a.nbtn[href]:hover{background:var(--ac);color:#2C3930}
 :root[data-theme=light] a.nbtn[href]:hover{color:#f9f7f6}
 .nbtn.off{opacity:.6;cursor:default}
-.lv{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:8px}
+.info{margin-top:8px}
+.info details{border-bottom:0}
+.lv{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:4px 0 16px}
 .lv div{background:var(--chip);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--muted)}
 .lv b{display:block;color:var(--ink);font-size:16px;font-family:"Playfair Display",Georgia,serif}
 </style>
@@ -73,42 +73,40 @@ a.nbtn[href]:hover{background:var(--ac);color:#2C3930}
   <div class="glass head">
     <div class="kicker"><img class="klogo lg-d" src="img/logo-sand.png" alt="KFL-Logo" width="23" height="40"><img class="klogo lg-l" src="img/logo-gruen.png" alt="" width="23" height="40">Kirche für Lippstadt</div>
     <h1>Finde dein Team</h1>
-    <p>Kirche lebt davon, dass viele mit anpacken. Such dir eine Dienstgruppe, die zu deinen Gaben und deiner Zeit passt.</p>
-    <div class="lv">
-      <div><b>Crew</b>Einfach mithelfen – ohne Voraussetzungen. Du sagst Ja, das Team zeigt dir alles.</div>
-      <div><b>Core</b>Kern-Team. Verantwortung für Lehre oder Leitung – nach Onboarding (oder Leitertraining) und Commitment Paper.</div>
+    <p>Tippe auf ein Team, um mehr zu erfahren.</p>
+    <div class="info">
+      <details><summary>Was bedeuten Crew und Core?</summary><div class="lv">
+        <div><b>Crew</b>Einfach mithelfen – ohne Voraussetzungen. Du sagst Ja, das Team zeigt dir alles.</div>
+        <div><b>Core</b>Kern-Team. Verantwortung für Lehre oder Leitung – nach Onboarding (oder Leitertraining) und Commitment Paper.</div>
+      </div></details>
+      <details><summary>So kommst du ins Team</summary><ol class="steps">
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>Anfrage stellen</li>
+      <li class="ar" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h55M51 6l6 6-6 6"/></svg></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span>Leitung meldet sich</li>
+      <li class="ar" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h55M51 6l6 6-6 6"/></svg></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Du bist im Team</li>
+    </ol></details>
     </div>
-    <div class="stats" id="stats"></div>
-    <div class="neu"><a id="neu" class="nbtn off" aria-disabled="true">Neuen Dienst starten</a><span>Du hast eine Idee für einen neuen Dienst? Stell eine Anfrage, wir melden uns persönlich bei dir.</span></div>
     <button id="theme" aria-label="Hell/Dunkel wechseln"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   </div>
 </header>
 
 <style>
-.journey{padding:18px 16px;display:grid;gap:14px;margin-bottom:22px}
-.journey h2{font-size:24px;text-align:center}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:4px}
+.steps{list-style:none;margin:0;padding:8px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:4px}
 .steps li{display:grid;justify-items:center;gap:8px;text-align:center;font-size:14px;font-weight:600;line-height:1.3}
 .steps .ic{width:60px;height:60px;border-radius:50%;background:#3F4F44;display:grid;place-items:center}
 .steps .ic svg{width:30px;height:30px;stroke:#f9f7f6;fill:none;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
 .steps .ar{padding-top:17px;color:var(--ac)}
 .steps .ar svg{width:clamp(44px,9vw,72px);height:auto;stroke:currentColor;fill:none;stroke-width:2}
 </style>
-<section class="wrap">
-  <div class="glass journey">
-    <h2>So kommst du ins Team</h2>
-    <ol class="steps">
-      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>Anfrage stellen</li>
-      <li class="ar" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h55M51 6l6 6-6 6"/></svg></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span>Leitung meldet sich</li>
-      <li class="ar" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h55M51 6l6 6-6 6"/></svg></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Du bist im Team</li>
-    </ol>
-  </div>
-</section>
+
 
 <style>
-.filters{position:sticky;top:10px;z-index:5;padding:14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+#sbtn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer}
+#sbtn svg{width:20px;height:20px}
+.filters[hidden]{display:none}
+.filters{margin-top:8px;padding:14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 .filters .q{grid-column:span 2}
 .filters label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:500}
 .filters input,.filters select{height:44px;border-radius:14px;border:1px solid var(--line);background:var(--chip);padding:0 12px;font-size:16px;width:100%}
@@ -119,10 +117,11 @@ a.nbtn[href]:hover{background:var(--ac);color:#2C3930}
 .st[aria-pressed=true]{background:#DCD7C9;color:#2C3930;border-color:#DCD7C9}
 .st i{width:9px;height:9px;border-radius:50%}
 #reset{margin-left:auto;background:none;border:0;color:var(--ac);font-weight:600;cursor:pointer;height:40px;padding:0 6px}
-@media(max-width:760px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:static}.filters .q{grid-column:1/-1}}
+@media(max-width:760px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters .q{grid-column:1/-1}}
 </style>
 <section class="wrap">
-  <form class="glass filters" id="f" onsubmit="return false">
+  <div class="bar"><p class="count" id="count" role="status"></p><button type="button" id="sbtn" aria-expanded="false" aria-controls="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Suchen</span></button></div>
+  <form class="glass filters" id="f" onsubmit="return false" hidden>
     <label class="q">Suche<input id="q" type="search" placeholder="Team, Leitung, Aufgabe …"></label>
     <label>Bereich<select id="ber"><option value="">Alle Bereiche</option></select></label>
     <label>Schwerpunkt<select id="gabe"><option value="">Alle Schwerpunkte</option></select></label>
@@ -133,14 +132,29 @@ a.nbtn[href]:hover{background:var(--ac);color:#2C3930}
 </section>
 
 <style>
-main{padding:22px 0 50px}
-.count{color:var(--on-bg);font-size:14px;margin:0 0 12px 4px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.card{padding:20px;display:grid;gap:14px;align-content:start;transition:transform .25s}
-.card:hover{transform:translateY(-3px) scale(1.01)}
+main.wrap{padding-top:12px;padding-bottom:50px}
+.count{color:var(--on-bg);font-size:14px;margin:0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tile{display:grid;justify-items:center;align-content:center;gap:14px;padding:22px 10px 18px;cursor:pointer;text-align:center;transition:transform .25s}
+.tile:hover{transform:translateY(-3px)}
+.tile img{width:min(96px,70%);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--line)}
+.tile span{width:100%;min-height:2.3em;display:grid;place-items:center;font:700 var(--tf,18px)/1.15 "Playfair Display",Georgia,serif}
+:root:has(#dlg[open]){overflow:hidden}
+#dlg{width:min(480px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow-y:auto;overscroll-behavior:contain}
+#dlg::backdrop{background:rgba(20,16,13,.7)}
+#dlg[open] .card{animation:up .25s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.bye{position:sticky;top:0;z-index:2;height:0;display:flex;justify-content:flex-end}
+#x{flex:none;width:44px;height:44px;margin:10px 10px 0 0;border-radius:50%;border:1px solid var(--line);background:#3F4F44;color:#f9f7f6;cursor:pointer;display:grid;place-items:center}
+#x svg{width:18px;height:18px}
+.card{padding:22px 20px;display:grid;gap:16px;align-content:start}
+.card .top{padding-right:44px}
+.about p{margin:0 0 10px}.about ul{margin:0;padding-left:20px}.about{color:var(--muted);font-size:15px}
 .top{display:flex;gap:14px;align-items:center}
 .logo{flex:none;width:76px;height:76px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--line)}
-.card h3{font-size:22px;white-space:nowrap}
+.card h2{font-size:22px;overflow-wrap:anywhere}
 .top>div{flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px}
@@ -168,8 +182,6 @@ summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s}
 details[open] summary::after{transform:rotate(-135deg)}
-details p{margin:0 0 10px;font-size:15px;color:var(--muted)}
-details ul{margin:0 0 14px;padding-left:20px;font-size:15px;color:var(--muted)}
 dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 12px;font-size:15px}
 dt{color:var(--muted);font-size:13px;padding-top:2px}
 dd{margin:0;font-weight:500}
@@ -181,9 +193,13 @@ dd{margin:0;font-weight:500}
 .note{font-size:13px;color:var(--on-bg);text-align:center;margin-top:26px}
 </style>
 <main class="wrap">
-  <p class="count" id="count"></p>
   <div class="grid" id="list"></div>
-  <div id="lb" aria-hidden="true"><figure><img alt=""><figcaption></figcaption></figure></div>
+  <div class="neu"><p>Du hast eine Idee für einen neuen Dienst? Stell eine Anfrage, wir melden uns persönlich bei dir.</p><a id="neu" class="nbtn off" aria-disabled="true">Neuen Dienst starten</a></div>
+  <dialog id="dlg" class="glass" aria-labelledby="dn">
+    <div class="bye"><button type="button" id="x" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <div id="det"></div>
+    <div id="lb" aria-hidden="true"><figure><img alt=""><figcaption></figcaption></figure></div>
+  </dialog>
   <p class="note">Beispieldaten – Leitungen und Zeiten bitte durch eure echten Angaben ersetzen.</p>
 </main>
 
@@ -239,32 +255,37 @@ const has=(x,k)=>x.e.includes(k);
 fill("fr",["wöchentlich","alle 2 Wochen","einmal im Monat","nach Absprache","flexibel"].filter(v=>T.some(x=>x.fr===v)));
 const on=new Set();
 $("stat").innerHTML=ST.map(([k,l,c])=>`<button type="button" class="st" data-s="${k}" aria-pressed="false"><i style="background:${c}"></i>${l}</button>`).join("")+`<button type="button" id="reset">Filter zurücksetzen</button>`;
-$("stats").innerHTML=`<span><b>${T.length}</b> Teams</span><span><b>${T.filter(x=>has(x,"Crew")).length}</b> einfach mitmachen</span><span><b>${T.filter(x=>x.s==="offen").length}</b> suchen Verstärkung</span>`;
 const icon=`<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>`;
 T.forEach(x=>x.l=x.l.slice(0,2)); // maximal 2 Teamleiter
 function card(x){
  const u=x.lk||COMMUNITY;
- return `<article class="glass card"><div class="top"><img class="logo" src="${esc(x.img)}" alt="Profilbild ${esc(x.n)}" width="76" height="76"><div><h3>${esc(x.n)}</h3><div class="tags"><span class="badge b-${x.s}"><i></i>${LAB[x.s]}</span></div><div class="tags">${["Crew","Core"].filter(k=>has(x,k)).map(k=>`<span class="lvl">${k}</span>`).join("")}</div></div></div>
+ return `<article class="card"><div class="top"><img class="logo" src="${esc(x.img)}" alt="Profilbild ${esc(x.n)}" width="76" height="76"><div><h2 id="dn">${esc(x.n)}</h2><div class="tags"><span class="badge b-${x.s}"><i></i>${LAB[x.s]}</span></div><div class="tags">${["Crew","Core"].filter(k=>has(x,k)).map(k=>`<span class="lvl">${k}</span>`).join("")}</div></div></div>
  <div class="leads"><div class="phs">${x.l.map((n,i)=>x.lp&&x.lp[i]?`<div class="ph zoom" role="button" tabindex="0" aria-label="Foto von ${esc(n)} vergrößern"><img src="${esc(x.lp[i])}" alt="${esc(n)}" width="40" height="40"></div>`:`<div class="ph" title="Foto ${esc(n)}">${icon}</div>`).join("")}</div><div class="lead"><span>Teamleitung:</span>${x.l.map(n=>`<b>${esc(n)}</b>`).join(" & ")}</div></div>
- <details><summary>Über das Team</summary><p>${esc(x.d)}</p><ul>${x.t.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></details>
+ <div class="about"><p>${esc(x.d)}</p><ul>${x.t.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>
  <dl><dt>Bereich</dt><dd>${esc(x.b)}</dd><dt>Schwerpunkt</dt><dd>${esc(x.g)}</dd><dt>Wann</dt><dd>${esc(x.w)}</dd><dt>Rhythmus</dt><dd>${esc(x.fr)}</dd><dt>Aufwand</dt><dd>${esc(x.a)}</dd><dt>Einstieg</dt><dd>${esc(x.ew||(x.e==="Crew"?"Crew – einfach mithelfen":"Core – Onboarding & Commitment Paper"))}</dd></dl>
  ${x.s!=="geschlossen"?(/^https:\/\//.test(u)?`<a class="join" target="_blank" rel="noopener" href="${esc(u)}">Mitmachen</a><p class="hint">Du stellst eine Beitrittsanfrage in WhatsApp. Die Teamleitung meldet sich persönlich bei dir.</p>`:`<span class="join off">Beitrittslink folgt</span>`):""}</article>`;
 }
-function fit(){document.querySelectorAll(".card h3").forEach(h=>{let s=22;h.style.fontSize="";while(h.scrollWidth>h.clientWidth&&s>14){s-=1;h.style.fontSize=s+"px"}})}
+const tile=x=>`<button type="button" class="glass tile" data-i="${T.indexOf(x)}" aria-haspopup="dialog"><img src="${esc(x.img)}" alt="" width="96" height="96"><span><b>${esc(x.n).replace("/","/<wbr>")}</b></span></button>`;
+// gleiche Schriftgröße für alle Namen, so groß wie der längste es erlaubt
+function fit(){const l=$("list"),n=[...l.querySelectorAll(".tile span")];let s=18;l.style.setProperty("--tf",s+"px");while(s>12&&n.some(e=>e.scrollWidth>e.clientWidth)){s-=1;l.style.setProperty("--tf",s+"px")}}
 const fro=new ResizeObserver(()=>fit());fro.observe(document.body);
 document.fonts&&document.fonts.ready.then(fit);
 function render(){
  const q=$("q").value.trim().toLowerCase(),b=$("ber").value,g=$("gabe").value,e=$("ein").value,f=$("fr").value;
  const r=T.filter(x=>(!b||x.b===b)&&(!g||x.g===g)&&(!e||has(x,e))&&(!f||x.fr===f)&&(!on.size||on.has(x.s))&&(!q||[x.n,x.b,x.g,x.e,x.d,x.t.join(" "),x.l.join(" "),x.w,x.fr].join(" ").toLowerCase().includes(q)));
- $("count").textContent=`${r.length} ${r.length===1?"Team":"Teams"} gefunden`;
- $("list").innerHTML=r.length?r.map(card).join(""):`<div class="glass empty">Kein Team passt zu deiner Auswahl. Probier andere Filter – oder sprich uns an, vielleicht gründest du das nächste Team.</div>`;
+ const act=b||g||e||f||q||on.size;$("count").textContent=!act?"":`${r.length} ${r.length===1?"Team":"Teams"} gefunden`;
+ $("list").innerHTML=r.length?r.map(tile).join(""):`<div class="glass empty">Kein Team passt zu deiner Auswahl. Probier andere Filter – oder sprich uns an, vielleicht gründest du das nächste Team.</div>`;
  fit();
- try{localStorage.setItem("kfl-dg-f",JSON.stringify({q:$("q").value,b,g,e,f,s:[...on]}))}catch(_){}
 }
-try{const s=JSON.parse(localStorage.getItem("kfl-dg-f")||"null");if(s){$("q").value=s.q||"";$("ber").value=s.b||"";$("gabe").value=s.g||"";$("ein").value=s.e||"";$("fr").value=s.f||"";(s.s||[]).forEach(k=>on.add(k))}}catch(_){}
 document.querySelectorAll(".st").forEach(btn=>{btn.setAttribute("aria-pressed",on.has(btn.dataset.s));btn.addEventListener("click",()=>{const k=btn.dataset.s;on.has(k)?on.delete(k):on.add(k);btn.setAttribute("aria-pressed",on.has(k));render()})});
 ["q","ber","gabe","ein","fr"].forEach(i=>$(i).addEventListener("input",render));
-$("reset").addEventListener("click",()=>{$("f").reset();on.clear();document.querySelectorAll(".st").forEach(btn=>btn.setAttribute("aria-pressed","false"));render()});
+$("reset").addEventListener("click",()=>{HTMLFormElement.prototype.reset.call($("f"));on.clear();document.querySelectorAll(".st").forEach(btn=>btn.setAttribute("aria-pressed","false"));render()});
+$("sbtn").addEventListener("click",()=>{const o=$("f").hidden;$("f").hidden=!o;$("sbtn").setAttribute("aria-expanded",o);$("sbtn").querySelector("span").textContent=o?"Schließen":"Suchen";if(o)$("q").focus();else $("reset").click()});
+const dlg=$("dlg");
+$("list").addEventListener("click",ev=>{const t=ev.target.closest(".tile");if(!t)return;$("det").innerHTML=card(T[t.dataset.i]);dlg.showModal();dlg.scrollTop=0});
+$("x").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",ev=>{if(ev.target===dlg)dlg.close()});
+dlg.addEventListener("cancel",ev=>{if(lb.classList.contains("on")){ev.preventDefault();lbClose()}});
 const root=document.documentElement;
 matchMedia("(prefers-color-scheme: light)").addEventListener("change",m=>{let t=null;try{t=localStorage.getItem("kfl-theme")}catch(_){}if(!t)root.dataset.theme=m.matches?"light":"dark"});
 $("theme").addEventListener("click",()=>{const n=root.dataset.theme==="light"?"dark":"light";root.dataset.theme=n;try{localStorage.setItem("kfl-theme",n)}catch(_){}});
@@ -272,10 +293,9 @@ addEventListener("claude:export",ev=>ev.detail.setRows("#list",T.map(x=>({Team:x
 const lb=$("lb"),lbi=lb.querySelector("img"),lbc=lb.querySelector("figcaption");let lbFrom=null;
 function lbOpen(ph){const im=ph.querySelector("img");lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.alt;lbFrom=ph;lb.classList.add("on");lb.setAttribute("aria-hidden","false")}
 function lbClose(){lb.classList.remove("on");lb.setAttribute("aria-hidden","true");if(lbFrom)lbFrom.focus();lbFrom=null}
-$("list").addEventListener("click",ev=>{const ph=ev.target.closest(".ph.zoom");if(ph)lbOpen(ph)});
-$("list").addEventListener("keydown",ev=>{const ph=ev.target.closest(".ph.zoom");if(ph&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();lbOpen(ph)}});
+$("det").addEventListener("click",ev=>{const ph=ev.target.closest(".ph.zoom");if(ph)lbOpen(ph)});
+$("det").addEventListener("keydown",ev=>{const ph=ev.target.closest(".ph.zoom");if(ph&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();lbOpen(ph)}});
 lb.addEventListener("click",lbClose);
-addEventListener("keydown",ev=>{if(ev.key==="Escape"&&lb.classList.contains("on"))lbClose()});
 render();
 }
 </script>
