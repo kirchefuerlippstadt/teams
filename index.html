@@ -17,7 +17,10 @@
 /* kein grauer Blitz und keine Textmarkierung beim Antippen (iOS) */
 html{-webkit-tap-highlight-color:transparent}
 button,summary,.nbtn,.join,.ph,#lb{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip;transition:background .3s}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+/* Hell/Dunkel wächst als Kreis aus dem Knopf */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:1}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0}
 .glass{--ac:#DCD7C9;--ink:#f9f7f6;--muted:rgba(249,247,246,.74);--line:rgba(249,247,246,.18);--chip:rgba(249,247,246,.09);background:#8D5637;color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
@@ -313,7 +316,12 @@ dlg.addEventListener("click",ev=>{if(ev.target===dlg)dlg.close()});
 dlg.addEventListener("cancel",ev=>{if(lb.classList.contains("on")){ev.preventDefault();lbClose()}});
 const root=document.documentElement;
 matchMedia("(prefers-color-scheme: light)").addEventListener("change",m=>{let t=null;try{t=localStorage.getItem("kfl-theme")}catch(_){}if(!t)root.dataset.theme=m.matches?"light":"dark"});
-$("theme").addEventListener("click",()=>{const n=root.dataset.theme==="light"?"dark":"light";root.dataset.theme=n;try{localStorage.setItem("kfl-theme",n)}catch(_){}});
+$("theme").addEventListener("click",()=>{
+ const n=root.dataset.theme==="light"?"dark":"light",set=()=>{root.dataset.theme=n;try{localStorage.setItem("kfl-theme",n)}catch(_){}};
+ if(!document.startViewTransition||matchMedia("(prefers-reduced-motion:reduce)").matches)return set();
+ const k=$("theme").getBoundingClientRect(),x=k.left+k.width/2,y=k.top+k.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ document.startViewTransition(set).ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:750,easing:"cubic-bezier(.4,0,.2,1)",fill:"both",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});
+});
 addEventListener("claude:export",ev=>ev.detail.setRows("#list",T.map(x=>({Team:x.n,Status:LAB[x.s],Einstieg:x.e,Bereich:x.b,Schwerpunkt:x.g,Wann:x.w,Rhythmus:x.fr,Aufwand:x.a,Leitung:names(x.l),Beschreibung:x.d,Aufgaben:x.t.join("; ")}))));
 const lb=$("lb"),lbi=lb.querySelector("img"),lbc=lb.querySelector("figcaption");let lbFrom=null;
 function lbOpen(ph){const im=ph.querySelector("img");lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.alt;lbFrom=ph;lb.classList.add("on");lb.setAttribute("aria-hidden","false")}
