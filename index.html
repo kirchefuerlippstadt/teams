@@ -34,9 +34,9 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 
 <style>
 #waves{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:var(--waves);pointer-events:none}
-#waves path{fill:none;stroke-width:2.2;animation:drift 18s ease-in-out infinite alternate}
-#waves path:nth-child(2){animation-duration:22s}#waves path:nth-child(3){animation-duration:26s}#waves path:nth-child(4){animation-duration:30s}
-@keyframes drift{to{transform:translateX(-60px)}}
+#waves path{fill:none;stroke-width:2.2;animation:drift 11s ease-in-out infinite alternate}
+#waves path:nth-child(2){animation-duration:13s;animation-direction:alternate-reverse}#waves path:nth-child(3){animation-duration:12s}#waves path:nth-child(4){animation-duration:14s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translate(85px,-20px)}to{transform:translate(-85px,20px)}}
 </style>
 <svg id="waves" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <path stroke="#3F4F44" d="M-100 180 C150 90 350 280 600 180 S1050 90 1300 190"/>
