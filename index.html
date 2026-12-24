@@ -157,6 +157,7 @@ main.wrap{padding-top:12px;padding-bottom:50px}
 .tile span{width:100%;min-height:2.3em;display:grid;place-items:center;font:700 var(--tf,18px)/1.15 "Playfair Display",Georgia,serif}
 :root:has(#dlg[open]){overflow:hidden}
 #dlg{width:min(480px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow-y:auto;overscroll-behavior:contain}
+#dlg:focus{outline:none}
 #dlg::backdrop{background:rgba(20,16,13,.7);opacity:0;transition:opacity .4s}
 #dlg.da::backdrop{opacity:1}
 .bye{position:sticky;top:0;z-index:2;height:0;display:flex;justify-content:flex-end}
@@ -208,7 +209,7 @@ dd{margin:0;font-weight:500}
 <main class="wrap">
   <div class="grid" id="list"></div>
   <div class="neu"><p>Du hast eine Idee für einen neuen Dienst? Stell eine Anfrage, wir melden uns persönlich bei dir.</p><a id="neu" class="nbtn off" aria-disabled="true">Neuen Dienst starten</a></div>
-  <dialog id="dlg" class="glass" aria-labelledby="dn">
+  <dialog id="dlg" class="glass" tabindex="-1" aria-labelledby="dn">
     <div class="bye"><button type="button" id="x" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
     <div id="det"></div>
     <div id="lb" aria-hidden="true"><figure><img alt=""><figcaption></figcaption></figure></div>
@@ -327,7 +328,7 @@ function wachsen(auf,fertig){
 let zu=false;
 function schliessen(){if(zu||!dlg.open)return;zu=true;dlg.classList.remove("da");const k=kachel;wachsen(false,()=>{dlg.close();if(k)[...k.children].forEach(e=>e.animate({opacity:[0,1]},{duration:220,easing:"ease-out"}))})}
 dlg.addEventListener("close",()=>{zu=false;dlg.classList.remove("da");if(dan){dan.forEach(a=>a.cancel());dan=null}blende(kachel,"",0);kachel=null});
-$("list").addEventListener("click",ev=>{const t=ev.target.closest(".tile");if(!t)return;$("det").innerHTML=card(T[t.dataset.i]);dlg.showModal();dlg.scrollTop=0;kachel=t;dlg.offsetWidth;dlg.classList.add("da");wachsen(true)});
+$("list").addEventListener("click",ev=>{const t=ev.target.closest(".tile");if(!t)return;$("det").innerHTML=card(T[t.dataset.i]);dlg.showModal();dlg.focus({preventScroll:true});dlg.scrollTop=0;kachel=t;dlg.offsetWidth;dlg.classList.add("da");wachsen(true)});
 $("x").addEventListener("click",schliessen);
 dlg.addEventListener("click",ev=>{if(ev.target===dlg)schliessen()});
 dlg.addEventListener("cancel",ev=>{ev.preventDefault();lb.classList.contains("on")?lbClose():schliessen()});
