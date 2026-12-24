@@ -14,6 +14,9 @@
 --chip:rgba(249,247,246,.08);--waves:.7}
 :root[data-theme=light]{color-scheme:light;--bg:#f9f7f6;--on-bg:#1f1a16;--ink:#171717;--muted:#3f4f44;--line:rgba(63,79,68,.22);--chip:rgba(63,79,68,.08);--waves:.32}
 *{box-sizing:border-box;min-width:0}
+/* kein grauer Blitz und keine Textmarkierung beim Antippen (iOS) */
+html{-webkit-tap-highlight-color:transparent}
+button,summary,.nbtn,.join,.ph,#lb{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip;transition:background .3s}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0}
 .glass{--ac:#DCD7C9;--ink:#f9f7f6;--muted:rgba(249,247,246,.74);--line:rgba(249,247,246,.18);--chip:rgba(249,247,246,.09);background:#8D5637;color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
