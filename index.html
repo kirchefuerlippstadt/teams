@@ -311,6 +311,8 @@ document.querySelectorAll(".info details").forEach(d=>{
 const dlg=$("dlg");
 // Infokarte wächst aus der angetippten Kachel und zieht sich beim Schließen dorthin zurück
 let kachel=null,dan=null;
+// Kachel hinter der Karte ein-/ausblenden: ms=0 sofort, sonst weich
+function blende(k,o,ms){if(!k)return;k.style.transition=ms?`opacity ${ms}ms ease-in-out`:"none";k.style.opacity=o;if(!ms){k.offsetWidth;k.style.transition=""}}
 function wachsen(auf,fertig){
  if(matchMedia("(prefers-reduced-motion:reduce)").matches||!kachel)return fertig&&fertig();
  const jetzt=getComputedStyle(dlg).transform,inh=[$("det"),$("x")],op=getComputedStyle($("det")).opacity;
@@ -318,13 +320,13 @@ function wachsen(auf,fertig){
  const k=kachel.getBoundingClientRect(),d=dlg.getBoundingClientRect();
  const klein=`matrix(${k.width/d.width},0,0,${k.height/d.height},${k.left+k.width/2-d.left-d.width/2},${k.top+k.height/2-d.top-d.height/2})`;
  const opt={duration:auf?460:360,easing:"cubic-bezier(.3,.8,.3,1)",fill:"both"},ruhe="matrix(1,0,0,1,0,0)";
- kachel.style.opacity=0;
+ blende(kachel,0,auf?0:180);
  const me=dan=[dlg.animate({transform:auf?[klein,ruhe]:[jetzt==="none"?ruhe:jetzt,klein]},opt),...inh.map(e=>e.animate({opacity:auf?[0,0,1]:[op,0],offset:auf?[0,.2,1]:[0,1]},{...opt,easing:"ease",duration:auf?460:220}))];
- me[0].onfinish=()=>{if(dan!==me)return;fertig&&fertig();me.forEach(a=>a.cancel());dan=null;if(kachel)kachel.style.opacity=""};
+ me[0].onfinish=()=>{if(dan!==me)return;fertig&&fertig();me.forEach(a=>a.cancel());dan=null;if(auf)blende(kachel,"",600)};
 }
 let zu=false;
 function schliessen(){if(zu||!dlg.open)return;zu=true;dlg.classList.remove("da");const k=kachel;wachsen(false,()=>{dlg.close();if(k)[...k.children].forEach(e=>e.animate({opacity:[0,1]},{duration:220,easing:"ease-out"}))})}
-dlg.addEventListener("close",()=>{zu=false;dlg.classList.remove("da");if(dan){dan.forEach(a=>a.cancel());dan=null}if(kachel)kachel.style.opacity="";kachel=null});
+dlg.addEventListener("close",()=>{zu=false;dlg.classList.remove("da");if(dan){dan.forEach(a=>a.cancel());dan=null}blende(kachel,"",0);kachel=null});
 $("list").addEventListener("click",ev=>{const t=ev.target.closest(".tile");if(!t)return;$("det").innerHTML=card(T[t.dataset.i]);dlg.showModal();dlg.scrollTop=0;kachel=t;dlg.offsetWidth;dlg.classList.add("da");wachsen(true)});
 $("x").addEventListener("click",schliessen);
 dlg.addEventListener("click",ev=>{if(ev.target===dlg)schliessen()});
