@@ -7,14 +7,15 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-rund.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="claude:search" content="Schlichte Übersicht aller Dienstgruppen einer Kirche: ein Raster aus Kacheln mit Logo und Teamname. Ein Tipp auf ein Team öffnet ein Fenster mit Beschreibung, Aufgaben, Leitung, Zeiten und Mitmachen-Button. Suche und Filter sowie Infos zu Crew, Core und Einstieg sind eingeklappt. Braune Flächen auf dunkelgrünem oder cremeweißem Hintergrund mit Wellenlinien, ähnlich einem Volunteer-Finder.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--dg:#2C3930;--g:#3F4F44;--br:#A27B5C;--sa:#DCD7C9;--cr:#f9f7f6;
+@font-face{font-family:"Playfair Display";font-weight:700;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--dg:#2C3930;--g:#3F4F44;--br:#BA8B68;--cr:#f9f7f6;
 --bg:#2C3930;--on-bg:rgba(249,247,246,.8);--ink:#f9f7f6;--muted:rgba(249,247,246,.68);--line:rgba(249,247,246,.14);
 --chip:rgba(249,247,246,.08);--waves:.7}
-:root[data-theme=light]{color-scheme:light;--bg:#f9f7f6;--on-bg:#1f1a16;--ink:#171717;--muted:#3f4f44;--line:rgba(63,79,68,.22);--chip:rgba(63,79,68,.08);--waves:.32}
+:root[data-theme=light]{color-scheme:light;--bg:#f9f7f6;--on-bg:#171717;--ink:#171717;--muted:#3f4f44;--line:rgba(63,79,68,.22);--chip:rgba(63,79,68,.08);--waves:.32}
 *{box-sizing:border-box;min-width:0}
 /* kein grauer Blitz und keine Textmarkierung beim Antippen (iOS) */
 html{-webkit-tap-highlight-color:transparent}
@@ -24,13 +25,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,syste
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){z-index:1}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0}
-.glass{--ac:#DCD7C9;--ink:#f9f7f6;--muted:rgba(249,247,246,.74);--line:rgba(249,247,246,.18);--chip:rgba(249,247,246,.09);background:#8D5637;color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.glass{--ac:#f9f7f6;--ink:#f9f7f6;--muted:rgba(249,247,246,.74);--line:rgba(249,247,246,.18);--chip:rgba(249,247,246,.09);background:#8D5637;color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ac,var(--br));outline-offset:2px}
 :root[data-theme=light] .glass{--ac:#2C3930;--ink:#f9f7f6;--muted:rgba(249,247,246,.88);--line:rgba(249,247,246,.32);--chip:rgba(249,247,246,.16);background:#BA8B68}
 :root[data-theme=light] .b-offen,:root[data-theme=light] .st[aria-pressed=true]{background:#3F4F44;color:#f9f7f6;border-color:#3F4F44}
-:root[data-theme=light] .ph{background:#DCD7C9}
+:root[data-theme=light] .ph{background:#f9f7f6}
 :root[data-theme=light] .join{color:#f9f7f6}
 #theme .moon{display:none}:root[data-theme=light] #theme .moon{display:block}:root[data-theme=light] #theme .sun{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -49,8 +50,8 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 <svg id="waves" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <path stroke="#3F4F44" d="M-100 180 C150 90 350 280 600 180 S1050 90 1300 190"/>
 <path stroke="#f9f7f6" d="M-100 340 C200 250 400 440 650 330 S1050 260 1300 360"/>
-<path stroke="#DCD7C9" d="M-100 520 C180 430 420 620 680 510 S1080 430 1300 540"/>
-<path stroke="#A27B5C" d="M-100 690 C220 600 440 780 700 680 S1100 600 1300 700"/>
+<path stroke="#f9f7f6" d="M-100 520 C180 430 420 620 680 510 S1080 430 1300 540"/>
+<path stroke="#BA8B68" d="M-100 690 C220 600 440 780 700 680 S1100 600 1300 700"/>
 </svg>
 
 <style>
@@ -63,7 +64,7 @@ h1{font-size:clamp(34px,6vw,50px)}
 .head p{margin:0;color:var(--muted);max-width:60ch}
 #theme{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--chip);cursor:pointer;display:grid;place-items:center}
 #theme svg{width:20px;height:20px}
-.neu{display:grid;justify-items:center;gap:12px;text-align:center;margin-top:44px;color:var(--on-bg);font-size:15px;--ac:#DCD7C9}
+.neu{display:grid;justify-items:center;gap:12px;text-align:center;margin-top:44px;color:var(--on-bg);font-size:15px;--ac:#f9f7f6}
 :root[data-theme=light] .neu{--ac:#2C3930}
 .neu p{margin:0;max-width:44ch}
 .nbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ac);color:var(--ac);font-weight:600;text-decoration:none;transition:background .2s,color .2s}
@@ -79,7 +80,7 @@ a.nbtn[href]:hover{background:var(--ac);color:#2C3930}
 </style>
 <header class="wrap">
   <div class="glass head">
-    <div class="kicker"><img class="klogo lg-d" src="img/logo-sand.png" alt="KFL-Logo" width="23" height="40"><img class="klogo lg-l" src="img/logo-gruen.png" alt="" width="23" height="40">Kirche für Lippstadt</div>
+    <div class="kicker"><img class="klogo lg-d" src="img/logo-creme.png" alt="KFL-Logo" width="23" height="40"><img class="klogo lg-l" src="img/logo-gruen.png" alt="" width="23" height="40">Kirche für Lippstadt</div>
     <h1>Finde dein Team</h1>
     <p>Tippe auf ein Team, um mehr zu erfahren.</p>
     <div class="info">
@@ -130,8 +131,11 @@ a.nbtn[href]:hover{background:var(--ac);color:#2C3930}
 .filters input::placeholder{color:var(--ink);opacity:.75}
 .row2{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .st{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:7px}
-.st[aria-pressed=true]{background:#DCD7C9;color:#2C3930;border-color:#DCD7C9}
-.st i{width:9px;height:9px;border-radius:50%}
+.st[aria-pressed=true]{background:#f9f7f6;color:#2C3930;border-color:#f9f7f6}
+.st i{width:9px;height:9px;border-radius:50%;background:#f9f7f6}
+.st[data-s=voll] i{background:#2C3930}
+.st[data-s=geschlossen] i{background:none;border:1.5px solid currentColor}
+.st[aria-pressed=true]:not([data-s=geschlossen]) i{background:currentColor}
 #reset{margin-left:auto;background:none;border:0;color:var(--ac);font-weight:600;cursor:pointer;height:40px;padding:0 6px}
 @media(max-width:760px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters .q{grid-column:1/-1}}
 </style>
@@ -148,7 +152,7 @@ a.nbtn[href]:hover{background:var(--ac);color:#2C3930}
 </section>
 
 <style>
-main.wrap{padding-top:12px;padding-bottom:50px}
+main.wrap{padding-top:12px;padding-bottom:0}
 .count{color:var(--on-bg);font-size:14px;margin:0}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
@@ -160,7 +164,7 @@ main.wrap{padding-top:12px;padding-bottom:50px}
 :root:has(#dlg[open]){overflow:hidden}
 #dlg{width:min(480px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow-y:auto;overscroll-behavior:contain}
 #dlg:focus{outline:none}
-#dlg::backdrop{background:rgba(20,16,13,.7);opacity:0;transition:opacity .4s}
+#dlg::backdrop{background:rgba(23,23,23,.7);opacity:0;transition:opacity .4s}
 #dlg.da::backdrop{opacity:1}
 .bye{position:sticky;top:0;z-index:2;height:0;display:flex;justify-content:flex-end}
 #x{flex:none;width:44px;height:44px;margin:10px 10px 0 0;border-radius:50%;border:1px solid var(--line);background:#3F4F44;color:#f9f7f6;cursor:pointer;display:grid;place-items:center}
@@ -175,7 +179,7 @@ main.wrap{padding-top:12px;padding-bottom:50px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px}
 .badge i{width:8px;height:8px;border-radius:50%;background:currentColor}
-.b-offen{background:#DCD7C9;color:#2C3930}
+.b-offen{background:#f9f7f6;color:#2C3930}
 .b-voll{background:#3F4F44;color:#f9f7f6}
 .b-geschlossen{background:var(--chip);color:var(--muted);border:1px solid var(--line)}
 .lvl{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid var(--ac);color:var(--ac)}
@@ -186,11 +190,11 @@ main.wrap{padding-top:12px;padding-bottom:50px}
 .ph svg{width:18px;height:18px;stroke:var(--ac)}
 .ph:has(img){border:2px solid var(--ac);overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph.zoom{cursor:zoom-in}
-#lb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(20,16,13,.75);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s;cursor:zoom-out}
+#lb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(23,23,23,.75);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s;cursor:zoom-out}
 #lb.on{opacity:1;pointer-events:auto}
 #lb figure{margin:0;display:grid;justify-items:center;gap:14px;transform:scale(.4);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
 #lb.on figure{transform:scale(1)}
-#lb img{width:min(72vw,340px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #DCD7C9;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#lb img{width:min(72vw,340px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #f9f7f6;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 #lb figcaption{color:#f9f7f6;font-weight:600;font-size:17px}
 .lead{font-size:14px;font-weight:500;line-height:1.4}.lead span{display:block;color:var(--muted);font-weight:400}.lead b{font-weight:500;white-space:nowrap}
 details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -207,6 +211,9 @@ dd{margin:0;font-weight:500}
 .hint{font-size:13px;color:var(--muted);text-align:center;margin:-6px 0 0}
 .empty{padding:40px 20px;text-align:center;color:var(--muted)}
 .note{font-size:13px;color:var(--on-bg);text-align:center;margin-top:26px}
+.recht{display:flex;justify-content:center;gap:8px;margin:14px 0 20px;font-size:13px}
+.recht a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--on-bg);text-underline-offset:3px}
+.recht a:focus-visible{outline-color:currentColor}
 </style>
 <main class="wrap">
   <div class="grid" id="list"></div>
@@ -218,6 +225,10 @@ dd{margin:0;font-weight:500}
   </dialog>
   <p class="note">Beispieldaten – Leitungen und Zeiten bitte durch eure echten Angaben ersetzen.</p>
 </main>
+<footer class="wrap recht">
+  <a href="https://steps.kirchefuerlippstadt.de/impressum/" target="_blank" rel="noopener">Impressum</a>
+  <a href="https://steps.kirchefuerlippstadt.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
+</footer>
 
 <script>
 {
@@ -259,7 +270,7 @@ const COMMUNITY=""; // Link zur KFL BIG TEAM-Community (Fallback)
 // Einladungslink der WhatsApp-Gruppe „Neuen Dienst starten“ (nur Anfragen, keine Kommunikation)
 const NEU_LINK="https://chat.whatsapp.com/JuGm9npBWLyE5Yz8qnt8sb?s=cl&p=i&iam=2";
 const names=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" & "+l[l.length-1];
-const ST=[["offen","Sucht Verstärkung","#8fb39a"],["voll","Gut besetzt","#3F4F44"],["geschlossen","Pausiert","#DCD7C9"]];
+const ST=[["offen","Sucht Verstärkung"],["voll","Gut besetzt"],["geschlossen","Pausiert"]];
 const LAB={offen:"Sucht Verstärkung",voll:"Gut besetzt",geschlossen:"Pausiert"};
 const $=i=>document.getElementById(i);
 if(/^https:\/\//.test(NEU_LINK)){const a=$("neu");a.href=NEU_LINK;a.target="_blank";a.rel="noopener";a.classList.remove("off");a.removeAttribute("aria-disabled")}else $("neu").title="Link folgt";
@@ -270,7 +281,7 @@ fill("ber",["Sonntag","Unter der Woche","Hintergrund"].filter(v=>T.some(x=>x.b==
 const has=(x,k)=>x.e.includes(k);
 fill("fr",["wöchentlich","alle 2 Wochen","einmal im Monat","nach Absprache","flexibel"].filter(v=>T.some(x=>x.fr===v)));
 const on=new Set();
-$("stat").innerHTML=ST.map(([k,l,c])=>`<button type="button" class="st" data-s="${k}" aria-pressed="false"><i style="background:${c}"></i>${l}</button>`).join("")+`<button type="button" id="reset">Filter zurücksetzen</button>`;
+$("stat").innerHTML=ST.map(([k,l])=>`<button type="button" class="st" data-s="${k}" aria-pressed="false"><i></i>${l}</button>`).join("")+`<button type="button" id="reset">Filter zurücksetzen</button>`;
 const icon=`<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>`;
 T.forEach(x=>x.l=x.l.slice(0,2)); // maximal 2 Teamleiter
 function card(x){
