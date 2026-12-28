@@ -43,6 +43,12 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 .hs{word-spacing:.12em}
 .ht-finde-dein-team{--t:url(titel/finde-dein-team.png);width:8.606em;aspect-ratio:9.562/1.237}
 </style>
+<style id="untertitelschrift">/* Untertitel in Glock Grotesk Medium (Wortbilder aus Canva), Farbe kommt aus der Seite */
+.tile b,#dn,.lv b{font-family:Poppins,system-ui,sans-serif;font-weight:500;word-spacing:.14em}
+.us{--k:0.92em;display:inline-block;position:relative;overflow:hidden;white-space:nowrap;text-indent:101%;letter-spacing:0;width:calc(var(--w)*var(--k)/72);height:calc(1.56*var(--k));margin:calc(-.45*var(--k)) 0 calc(-.2*var(--k));vertical-align:calc(-.16*var(--k))}
+.us::before{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url(titel/untertitel.png) calc(var(--x)*var(--k)/-72) calc(var(--y)*var(--k)/-72)/calc(1400*var(--k)/72) calc(580*var(--k)/72) no-repeat;mask:url(titel/untertitel.png) calc(var(--x)*var(--k)/-72) calc(var(--y)*var(--k)/-72)/calc(1400*var(--k)/72) calc(580*var(--k)/72) no-repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact;forced-color-adjust:none}
+#dn .us{--k:.67em}
+</style>
 </head>
 <body>
 
@@ -235,6 +241,12 @@ dd{margin:0;font-weight:500}
   <a href="https://steps.kirchefuerlippstadt.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
 </footer>
 
+<script>/* Untertitel als Wortbilder in Glock Grotesk Medium (Canva). Fehlt ein Wort im Bild, bleibt der ganze Text in Poppins. */
+{const W={"GRUPPENLEITER/":[0,0,714],"WELCOME":[718,0,458],"AKTIONEN-":[0,116,452],"WORSHIP":[456,116,446],"MINISTRY":[906,116,442],"TECHNIK":[0,232,370],"HEALTH":[374,232,327],"DIENST":[705,232,307],"MEDIA":[1016,232,287],"Crew":[0,348,264],"DEKO-":[268,348,243],"TEAM":[515,348,239],"Core":[758,348,234],"CAFÉ":[996,348,226],"KIDS":[0,464,208],"A-":[212,464,97],"IN":[313,464,94],"×":[411,464,48]},S=".tile b,#dn,.lv b",ok=t=>t in W||!/[\p{L}\p{N}]/u.test(t),teile=s=>s.split(/(\s+)|(?<=[-\/])(?=\S)/).filter(Boolean);
+const eins=e=>{const n=[...e.childNodes].filter(k=>k.nodeType===3&&/\S/.test(k.data));if(!n.length||!n.every(k=>teile(k.data).every(ok)))return;
+n.filter(k=>teile(k.data).some(t=>t in W)).forEach(k=>{const f=document.createDocumentFragment();teile(k.data).forEach(t=>{const w=W[t];if(!w)return f.append(t);const s=document.createElement("wort-bild");s.className="us";s.textContent=t;s.style.cssText="--x:"+w[0]+";--y:"+w[1]+";--w:"+w[2];f.append(s)});k.replaceWith(f)})};
+window.untertitel=()=>document.querySelectorAll(S).forEach(eins);untertitel();
+new MutationObserver(untertitel).observe(document.body,{childList:true,subtree:true,characterData:true})}</script>
 <script>
 {
 // e: "Crew" = ohne Hürde, "Core" = Onboarding + Commitment Paper
@@ -299,7 +311,7 @@ function card(x){
 }
 const tile=x=>`<button type="button" class="glass tile" data-i="${T.indexOf(x)}" aria-haspopup="dialog"><img src="${esc(x.img)}" alt="" width="96" height="96"><span><b>${esc(x.n).replace("/","/<wbr>")}</b></span></button>`;
 // gleiche Schriftgröße für alle Namen, so groß wie der längste es erlaubt
-function fit(){const l=$("list"),n=[...l.querySelectorAll(".tile span")];let s=18;l.style.setProperty("--tf",s+"px");while(s>12&&n.some(e=>e.scrollWidth>e.clientWidth)){s-=1;l.style.setProperty("--tf",s+"px")}}
+function fit(){untertitel();const l=$("list"),n=[...l.querySelectorAll(".tile span")];let s=18;l.style.setProperty("--tf",s+"px");while(s>12&&n.some(e=>e.scrollWidth>e.clientWidth)){s-=1;l.style.setProperty("--tf",s+"px")}}
 const fro=new ResizeObserver(()=>fit());fro.observe(document.body);
 document.fonts&&document.fonts.ready.then(fit);
 function render(){
