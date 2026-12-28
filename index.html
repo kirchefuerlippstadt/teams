@@ -6,7 +6,7 @@
 <title>Dienstgruppen – Kirche für Lippstadt</title>
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-rund.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="claude:search" content="Schlichte Übersicht aller Dienstgruppen einer Kirche: ein Raster aus Kacheln mit Logo und Teamname. Ein Tipp auf ein Team öffnet ein Fenster mit Beschreibung, Aufgaben, Leitung, Zeiten und Mitmachen-Button. Suche und Filter sowie Infos zu Crew, Core und Einstieg sind eingeklappt. Braune Flächen auf dunkelgrünem oder cremeweißem Hintergrund mit Wellenlinien, ähnlich einem Volunteer-Finder.">
+<meta name="claude:search" content="Schlichte Übersicht aller Dienstgruppen einer Kirche: ein Raster aus Kacheln mit Logo und Teamname. Ein Tipp auf ein Team öffnet ein Fenster mit Beschreibung, Aufgaben, Leitung, Zeiten und Mitmachen-Button. Suche und Filter sowie Infos zu Crew, Core und Einstieg sind eingeklappt. Braune Flächen auf dunkelgrünem oder cremeweißem Hintergrund, ähnlich einem Volunteer-Finder.">
 <style>
 @font-face{font-family:"Playfair Display";font-weight:700;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format("woff2")}
@@ -14,8 +14,8 @@
 @font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2")}
 :root{color-scheme:dark;--dg:#2C3930;--g:#3F4F44;--br:#BA8B68;--cr:#f9f7f6;
 --bg:#2C3930;--on-bg:rgba(249,247,246,.8);--ink:#f9f7f6;--muted:rgba(249,247,246,.68);--line:rgba(249,247,246,.14);
---chip:rgba(249,247,246,.08);--waves:.7}
-:root[data-theme=light]{color-scheme:light;--bg:#f9f7f6;--on-bg:#171717;--ink:#171717;--muted:#3f4f44;--line:rgba(63,79,68,.22);--chip:rgba(63,79,68,.08);--waves:.32}
+--chip:rgba(249,247,246,.08)}
+:root[data-theme=light]{color-scheme:light;--bg:#f9f7f6;--on-bg:#171717;--ink:#171717;--muted:#3f4f44;--line:rgba(63,79,68,.22);--chip:rgba(63,79,68,.08)}
 *{box-sizing:border-box;min-width:0}
 /* kein grauer Blitz und keine Textmarkierung beim Antippen (iOS) */
 html{-webkit-tap-highlight-color:transparent}
@@ -51,19 +51,6 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 </style>
 </head>
 <body>
-
-<style>
-#waves{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:var(--waves);pointer-events:none}
-#waves path{fill:none;stroke-width:2.2;animation:drift 11s ease-in-out infinite alternate}
-#waves path:nth-child(2){animation-duration:13s;animation-direction:alternate-reverse}#waves path:nth-child(3){animation-duration:12s}#waves path:nth-child(4){animation-duration:14s;animation-direction:alternate-reverse}
-@keyframes drift{from{transform:translate(85px,-20px)}to{transform:translate(-85px,20px)}}
-</style>
-<svg id="waves" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<path stroke="#3F4F44" d="M-100 180 C150 90 350 280 600 180 S1050 90 1300 190"/>
-<path stroke="#f9f7f6" d="M-100 340 C200 250 400 440 650 330 S1050 260 1300 360"/>
-<path stroke="#f9f7f6" d="M-100 520 C180 430 420 620 680 510 S1080 430 1300 540"/>
-<path stroke="#BA8B68" d="M-100 690 C220 600 440 780 700 680 S1100 600 1300 700"/>
-</svg>
 
 <style>
 header.wrap{padding-top:28px;padding-bottom:20px}
