@@ -38,6 +38,11 @@ button,select,input{font:inherit;color:inherit}
 </style>
 <script>{const R=document.documentElement;let t=null;try{t=localStorage.getItem("kfl-theme")}catch(e){}
 if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-scheme: light)").matches)R.dataset.theme="light";}</script>
+<style id="titelschrift">/* Titel als Bild in Hatton Semibold (Canva), Farbe kommt aus der Seite */
+.ht{display:inline-block;vertical-align:top;max-width:100%;overflow:hidden;white-space:nowrap;text-indent:101%;letter-spacing:0;background:currentColor;-webkit-mask:var(--t) 0 0/100% 100% no-repeat;mask:var(--t) 0 0/100% 100% no-repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact;forced-color-adjust:none}
+.hs{word-spacing:.12em}
+.ht-finde-dein-team{--t:url(titel/finde-dein-team.png);width:8.606em;aspect-ratio:9.562/1.237}
+</style>
 </head>
 <body>
 
@@ -81,7 +86,7 @@ a.nbtn[href]:hover{background:var(--ac);color:#2C3930}
 <header class="wrap">
   <div class="glass head">
     <div class="kicker"><img class="klogo lg-d" src="img/logo-creme.png" alt="KFL-Logo" width="23" height="40"><img class="klogo lg-l" src="img/logo-gruen.png" alt="" width="23" height="40">Kirche für Lippstadt</div>
-    <h1>Finde dein Team</h1>
+    <h1><span class="ht ht-finde-dein-team">Finde dein Team</span></h1>
     <p>Tippe auf ein Team, um mehr zu erfahren.</p>
     <div class="info">
       <details><summary>Was bedeuten Crew und Core?</summary><div class="lv">
