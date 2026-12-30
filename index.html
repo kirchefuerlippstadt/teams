@@ -188,8 +188,12 @@ main.wrap{padding-top:12px;padding-bottom:0}
 .ph svg{width:18px;height:18px;stroke:var(--ac)}
 .ph:has(img){border:2px solid var(--ac);overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph.zoom{cursor:zoom-in}
-#lb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(23,23,23,.75);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s;cursor:zoom-out}
-#lb.on{opacity:1;pointer-events:auto}
+/* Großansicht als eigenes Fenster über allem: im scrollbaren Infofenster würde Safari sie abschneiden */
+#lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:inherit;background:rgba(23,23,23,.75);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .25s;cursor:zoom-out}
+#lb[open]{display:grid;place-items:center}
+#lb.on{opacity:1}
+#lb:focus{outline:none}
+#lb::backdrop{background:none}
 #lb figure{margin:0;display:grid;justify-items:center;gap:14px;transform:scale(.4);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
 #lb.on figure{transform:scale(1)}
 #lb img{width:min(72vw,340px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #f9f7f6;box-shadow:0 20px 50px rgba(0,0,0,.4)}
@@ -218,8 +222,8 @@ dd{margin:0;font-weight:500}
   <dialog id="dlg" class="glass" tabindex="-1" aria-labelledby="dn">
     <div class="bye"><button type="button" id="x" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
     <div id="det"></div>
-    <div id="lb" aria-hidden="true"><figure><img alt=""><figcaption></figcaption></figure></div>
   </dialog>
+  <dialog id="lb" tabindex="-1" aria-label="Foto groß"><figure><img alt=""><figcaption></figcaption></figure></dialog>
 </main>
 <footer class="wrap recht">
   <a href="https://kirchefuerlippstadt.de/impressum/" target="_blank" rel="noopener">Impressum</a>
@@ -346,7 +350,7 @@ dlg.addEventListener("close",()=>{zu=false;dlg.classList.remove("da");if(dan){da
 $("list").addEventListener("click",ev=>{const t=ev.target.closest(".tile");if(!t)return;$("det").innerHTML=card(T[t.dataset.i]);dlg.showModal();dlg.focus({preventScroll:true});dlg.scrollTop=0;kachel=t;dlg.offsetWidth;dlg.classList.add("da");wachsen(true)});
 $("x").addEventListener("click",schliessen);
 dlg.addEventListener("click",ev=>{if(ev.target===dlg)schliessen()});
-dlg.addEventListener("cancel",ev=>{ev.preventDefault();lb.classList.contains("on")?lbClose():schliessen()});
+dlg.addEventListener("cancel",ev=>{ev.preventDefault();schliessen()});
 const root=document.documentElement;
 matchMedia("(prefers-color-scheme: light)").addEventListener("change",m=>{let t=null;try{t=localStorage.getItem("kfl-theme")}catch(_){}if(!t)root.dataset.theme=m.matches?"light":"dark"});
 $("theme").addEventListener("click",()=>{
@@ -356,9 +360,11 @@ $("theme").addEventListener("click",()=>{
  document.startViewTransition(set).ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:750,easing:"cubic-bezier(.4,0,.2,1)",fill:"both",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});
 });
 addEventListener("claude:export",ev=>ev.detail.setRows("#list",T.map(x=>({Team:x.n,Status:LAB[x.s],Einstieg:x.e,Bereich:x.b,Schwerpunkt:x.g,Wann:x.w,Rhythmus:x.fr,Aufwand:x.a,Leitung:names(x.l),Beschreibung:x.d,Aufgaben:x.t.join("; ")}))));
-const lb=$("lb"),lbi=lb.querySelector("img"),lbc=lb.querySelector("figcaption");let lbFrom=null;
-function lbOpen(ph){const im=ph.querySelector("img");lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.alt;lbFrom=ph;lb.classList.add("on");lb.setAttribute("aria-hidden","false")}
-function lbClose(){lb.classList.remove("on");lb.setAttribute("aria-hidden","true");if(lbFrom)lbFrom.focus();lbFrom=null}
+const lb=$("lb"),lbi=lb.querySelector("img"),lbc=lb.querySelector("figcaption");let lbFrom=null,lbT=0;
+function lbOpen(ph){const im=ph.querySelector("img");lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.alt;lbFrom=ph;clearTimeout(lbT);if(!lb.open)lb.showModal();lb.offsetWidth;lb.classList.add("on")}
+function lbClose(){if(!lb.classList.contains("on"))return;lb.classList.remove("on");lbT=setTimeout(()=>lb.close(),matchMedia("(prefers-reduced-motion:reduce)").matches?0:260)}
+lb.addEventListener("close",()=>{lb.classList.remove("on");if(lbFrom)lbFrom.focus({preventScroll:true});lbFrom=null});
+lb.addEventListener("cancel",ev=>{ev.preventDefault();lbClose()});
 $("det").addEventListener("click",ev=>{const ph=ev.target.closest(".ph.zoom");if(ph)lbOpen(ph)});
 $("det").addEventListener("keydown",ev=>{const ph=ev.target.closest(".ph.zoom");if(ph&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();lbOpen(ph)}});
 lb.addEventListener("click",lbClose);
