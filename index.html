@@ -210,6 +210,8 @@ main.wrap{padding-top:12px;padding-bottom:0}
 #lb.on .alle{transform:none}
 #lb figure{margin:0;display:grid;justify-items:center;gap:12px;--g:min(72vw,340px)}
 #lb .mehrere figure{--g:min(41vw,260px)}
+/* Hochformat: untereinander, so groß wie Breite und Höhe es zulassen (--n = Anzahl) */
+@media(orientation:portrait){#lb .mehrere{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:16px}#lb .mehrere figure{gap:8px;--g:min(78vw,380px,calc((94vh - var(--n)*52px)/var(--n)));--g:min(78vw,380px,calc((94dvh - var(--n)*52px)/var(--n)))}}
 #lb :is(img,.leer){width:var(--g);height:var(--g);border-radius:50%;object-fit:cover;border:3px solid #f9f7f6;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 #lb .leer{background:#3F4F44;overflow:hidden;display:grid;place-items:center}
 #lb .leer svg{width:45%;height:45%;stroke:#f9f7f6}
@@ -382,7 +384,7 @@ const lb=$("lb"),lba=lb.querySelector(".alle");let lbFrom=null,lbT=0,lbTaste=fal
 // phs: Bilder, die groß erscheinen; von: Element, aus dem sie herauswachsen
 function lbOpen(phs,von,taste=false){
  lbTaste=taste;lbFrom=von;clearTimeout(lbT);
- lba.classList.toggle("mehrere",phs.length>1);
+ lba.classList.toggle("mehrere",phs.length>1);lba.style.setProperty("--n",phs.length);
  lba.innerHTML=phs.map(ph=>{const im=ph.querySelector("img"),n=esc(ph.dataset.n);return `<figure>${im?`<img src="${esc(im.getAttribute("src"))}" alt="${n}">`:`<div class="leer">${ph.innerHTML}</div>`}<figcaption>${n}</figcaption></figure>`}).join("");
  const v=von.getBoundingClientRect();if(!lb.open)lb.showModal();
  lba.style.transformOrigin=`${v.left+v.width/2-lba.offsetLeft}px ${v.top+v.height/2-lba.offsetTop}px`;
