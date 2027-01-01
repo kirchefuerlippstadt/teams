@@ -29,6 +29,8 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ac,var(--br));outline-offset:2px}
+/* Nach Maus oder Finger kein Fokuskreis (Safari zeigt ihn sonst), mit der Tab-Taste schon */
+.zeiger :focus-visible:not(input,select){outline:none}
 :root[data-theme=light] .glass{--ac:#2C3930;--ink:#f9f7f6;--muted:rgba(249,247,246,.88);--line:rgba(249,247,246,.32);--chip:rgba(249,247,246,.16);background:#BA8B68}
 :root[data-theme=light] .b-offen,:root[data-theme=light] .st[aria-pressed=true]{background:#3F4F44;color:#f9f7f6;border-color:#3F4F44}
 :root[data-theme=light] .ph{background:#f9f7f6}
@@ -343,6 +345,8 @@ document.querySelectorAll(".info details").forEach(d=>{
   const me=an;me[0].onfinish=()=>{if(an!==me)return;if(!auf)d.open=false;d.classList.remove("zu");d.style.overflow="";me.forEach(a=>a.cancel());an=null};
  });
 });
+addEventListener("pointerdown",()=>document.documentElement.classList.add("zeiger"),true);
+addEventListener("keydown",ev=>{if(ev.key==="Tab")document.documentElement.classList.remove("zeiger")},true);
 const dlg=$("dlg");
 // Infokarte wächst aus der angetippten Kachel und zieht sich beim Schließen dorthin zurück
 let kachel=null,dan=null;
@@ -375,16 +379,18 @@ $("theme").addEventListener("click",()=>{
  document.startViewTransition(set).ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:750,easing:"cubic-bezier(.4,0,.2,1)",fill:"both",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});
 });
 addEventListener("claude:export",ev=>ev.detail.setRows("#list",T.map(x=>({Team:x.n,Status:LAB[x.s],Einstieg:x.e,Bereich:x.b,Schwerpunkt:x.g,Wann:x.w,Rhythmus:x.fr,Aufwand:x.a,Leitung:names(x.l),Beschreibung:x.d,Aufgaben:x.t.join("; ")}))));
-const lb=$("lb"),lbi=lb.querySelector("img"),lbc=lb.querySelector("figcaption");let lbFrom=null,lbT=0;
-function lbOpen(ph){const im=ph.querySelector("img");lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.alt;lbFrom=ph;clearTimeout(lbT);if(!lb.open)lb.showModal();lb.offsetWidth;lb.classList.add("on")}
+const lb=$("lb"),lbi=lb.querySelector("img"),lbc=lb.querySelector("figcaption");let lbFrom=null,lbT=0,lbTaste=false;
+function lbOpen(ph,taste=false){lbTaste=taste;const im=ph.querySelector("img");lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.alt;lbFrom=ph;clearTimeout(lbT);if(!lb.open)lb.showModal();lb.offsetWidth;lb.classList.add("on")}
 function lbClose(){if(!lb.classList.contains("on"))return;lb.classList.remove("on");lbT=setTimeout(()=>lb.close(),matchMedia("(prefers-reduced-motion:reduce)").matches?0:260)}
-lb.addEventListener("close",()=>{lb.classList.remove("on");if(lbFrom)lbFrom.focus({preventScroll:true});lbFrom=null});
+lb.addEventListener("close",()=>{lb.classList.remove("on");
+ // Fokus nur bei Tastaturbedienung zurück aufs Bild, sonst bliebe es vergrößert und umrandet
+ (lbTaste&&lbFrom?lbFrom:dlg).focus({preventScroll:true});lbFrom=null});
 lb.addEventListener("cancel",ev=>{ev.preventDefault();lbClose()});
 // Wer schon während des Auffächerns klickt, bekommt das Bild, auf das er gezielt hat
 let ziel=null;
 $("det").addEventListener("pointerover",ev=>{const g=ev.target.closest(".phs");if(g&&ev.pointerType==="mouse"&&!g.contains(ev.relatedTarget))ziel={ph:ev.target.closest(".ph"),t:performance.now()}});
 $("det").addEventListener("click",ev=>{let ph=ev.target.closest(".phs .ph");if(ph&&ziel&&ziel.ph&&ziel.ph.isConnected&&performance.now()-ziel.t<350)ph=ziel.ph;if(ph&&ph.matches(".zoom"))lbOpen(ph)});
-$("det").addEventListener("keydown",ev=>{const ph=ev.target.closest(".ph.zoom");if(ph&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();lbOpen(ph)}});
+$("det").addEventListener("keydown",ev=>{const ph=ev.target.closest(".ph.zoom");if(ph&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();lbOpen(ph,true)}});
 lb.addEventListener("click",lbClose);
 render();
 }
