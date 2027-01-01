@@ -188,6 +188,21 @@ main.wrap{padding-top:12px;padding-bottom:0}
 .ph svg{width:18px;height:18px;stroke:var(--ac)}
 .ph:has(img){border:2px solid var(--ac);overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph.zoom{cursor:zoom-in}
+/* Leiterbilder fächern auf, damit man das richtige trifft: mit der Maus beim Hovern, am Handy von selbst beim Öffnen */
+.card .ph{transition:transform .28s cubic-bezier(.3,.8,.3,1)}
+.leads .lead{transition:transform .28s cubic-bezier(.3,.8,.3,1)}
+@media(hover:hover){
+.phs:is(:hover,:has(:focus-visible)) .ph{transform:translateX(var(--x,0px)) scale(var(--s,1.1))}
+.phs .ph:is(:hover,:focus-visible){--s:1.2;z-index:1}
+.phs .ph:first-child:not(:only-child){--x:-8px}.phs .ph+.ph{--x:14px}
+.phs:is(:hover,:has(:focus-visible)):has(.ph+.ph)+.lead{transform:translateX(16px)}
+}
+@media(hover:none){
+.phs .ph{width:46px;height:46px}
+.card .ph+.ph{margin-left:8px;animation:faecher .5s .28s cubic-bezier(.3,.8,.3,1) both}
+.card .ph:nth-child(3){--von:200%}
+@keyframes faecher{from{transform:translateX(calc(var(--von,100%)*-.34))}}
+}
 /* Großansicht als eigenes Fenster über allem: im scrollbaren Infofenster würde Safari sie abschneiden */
 #lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:inherit;background:rgba(23,23,23,.75);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .25s;cursor:zoom-out}
 #lb[open]{display:grid;place-items:center}
@@ -365,7 +380,10 @@ function lbOpen(ph){const im=ph.querySelector("img");lbi.src=im.src;lbi.alt=im.a
 function lbClose(){if(!lb.classList.contains("on"))return;lb.classList.remove("on");lbT=setTimeout(()=>lb.close(),matchMedia("(prefers-reduced-motion:reduce)").matches?0:260)}
 lb.addEventListener("close",()=>{lb.classList.remove("on");if(lbFrom)lbFrom.focus({preventScroll:true});lbFrom=null});
 lb.addEventListener("cancel",ev=>{ev.preventDefault();lbClose()});
-$("det").addEventListener("click",ev=>{const ph=ev.target.closest(".ph.zoom");if(ph)lbOpen(ph)});
+// Wer schon während des Auffächerns klickt, bekommt das Bild, auf das er gezielt hat
+let ziel=null;
+$("det").addEventListener("pointerover",ev=>{const g=ev.target.closest(".phs");if(g&&ev.pointerType==="mouse"&&!g.contains(ev.relatedTarget))ziel={ph:ev.target.closest(".ph"),t:performance.now()}});
+$("det").addEventListener("click",ev=>{let ph=ev.target.closest(".phs .ph");if(ph&&ziel&&ziel.ph&&ziel.ph.isConnected&&performance.now()-ziel.t<350)ph=ziel.ph;if(ph&&ph.matches(".zoom"))lbOpen(ph)});
 $("det").addEventListener("keydown",ev=>{const ph=ev.target.closest(".ph.zoom");if(ph&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();lbOpen(ph)}});
 lb.addEventListener("click",lbClose);
 render();
